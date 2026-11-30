@@ -165,7 +165,7 @@ policy. [GitHub customization comparison](https://docs.github.com/en/copilot/con
   cross-session resume remain untested, as do other interfaces and hosts.
 
 The scratch probe lives under `/tmp/agent-context-copilot-research/`; it is not
-a production adapter or a replacement for the [WSL acceptance plan](plans/wsl-test/spec.md).
+a production adapter or a replacement for the [WSL acceptance plan](plans/archive/wsl-test/spec.md).
 
 ## Claude and Codex: hooks and surfaces (investigated 2026-11-07)
 

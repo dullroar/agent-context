@@ -23,7 +23,7 @@ Clean up only test-owned records and explicitly mark unavailable hosts or modes.
 ## Dependencies and boundaries
 
 Complete the cross-plan and local prerequisites in `depends_on` first. Follow
-[wsl-test spec](../spec.md) and [execution protocol](../../README.md). Only touch
+[wsl-test spec](../spec.md) and [execution protocol](../../../README.md). Only touch
 the files listed above; serialize any overlapping work. Do not weaken protected
 checks or change unrelated files. Coordinate spec and shared documentation edits
 with their owner.

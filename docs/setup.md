@@ -134,7 +134,7 @@ is zero. See the [CLI contract](../specs/0001-filesystem-session-registry.md#ref
 | Windows CLI | PowerShell launcher and guidance; hook integration reported unverified. | Disposable Windows Claude and bundled Codex backend sessions and cross-host record visibility were tested. The Codex backend was not on PATH; the VS Code Copilot shim returned 127 because a standalone Copilot CLI was not found. |
 | VS Code, desktop, remote/cloud | Manual configuration for that execution host. | Project-scoped Claude and Codex hooks were observed in VS Code WSL; a terminal wrapper does not configure them. Other targets and failure modes need independent checks. |
 
-The [WSL acceptance record](../plans/wsl-test/results.md) distinguishes actual
+The [WSL acceptance record](../plans/archive/wsl-test/results.md) distinguishes actual
 sessions, manual hooks, local mock tests and untested desktop, VM and sync
 behavior. A successful test for one version or interface is not a guarantee
 for another.
@@ -246,4 +246,4 @@ synchronization, or concurrent-write behavior.
   the shared-root check above. Host-specific paths are not project identity.
 
 For interface-specific acceptance and remaining gaps, see the
-[WSL test plan](../plans/wsl-test/spec.md).
+[WSL test plan](../plans/archive/wsl-test/spec.md).
