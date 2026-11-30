@@ -9,7 +9,7 @@ decision. Report which outcome occurred and supporting evidence; do not report
 an escalation or unavailable test as completion.
 ```
 
-Read [the plan protocol](../README.md), [the spec](spec.md), repository
+Read [the plan protocol](../../README.md), [the spec](spec.md), repository
 instructions and the step metadata first. Honor cross-plan dependencies and
 file ownership; integrate independent lanes and run combined validation. Set
 `status: done` only with evidence; resume from recorded state. Preserve the

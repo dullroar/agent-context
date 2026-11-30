@@ -56,7 +56,7 @@ above. Record exact test procedures and results in `results.md` and per-step
 metadata. Escalate missing access or a failed protected acceptance check with
 specific evidence; do not report escalation as completed acceptance.
 
-Use [the shared test location](../README.md#shared-windowswsl-test-location)
+Use [the shared test location](../../README.md#shared-windowswsl-test-location)
 from the first baseline onward. For filesystem stress use a unique disposable
 child; real WSL and Windows agents should use the same configured base with
 clearly identified synthetic records. Confirm visibility rather than assuming

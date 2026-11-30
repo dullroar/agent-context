@@ -71,7 +71,7 @@ documented changes for that environment; it does not authorize changes to
 workplace policy or another user's configuration.
 
 Use the selected Windows-profile `ai-dist-mem` test base from
-[the plan protocol](../README.md#shared-windowswsl-test-location) for setup
+[the plan protocol](../../README.md#shared-windowswsl-test-location) for setup
 preflight and integration tests from the outset, with unique disposable test
 roots and ordinary local controls. Test both host-specific path spellings;
 the installer still asks for the root and must not hardcode a username or

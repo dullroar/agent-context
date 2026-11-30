@@ -23,7 +23,7 @@ needed for the Windows-side visibility check, then remove only test-owned data.
 ## Dependencies and boundaries
 
 Complete the cross-plan and local prerequisites in `depends_on` first. Follow
-[wsl-test spec](../spec.md) and [execution protocol](../../README.md). Only touch
+[wsl-test spec](../spec.md) and [execution protocol](../../../README.md). Only touch
 the files listed above; serialize any overlapping work. Do not weaken protected
 checks or change unrelated files. Coordinate spec and shared documentation edits
 with their owner.

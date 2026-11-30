@@ -116,14 +116,14 @@ shared mount. Windows Claude Code 2.1.317 ran `--version` through its generated
 PowerShell wrapper in an isolated profile. The actual Windows VS Code Copilot
 shim was identified without executing it and reported unsupported pending
 verification. The reusable procedure is in
-[`tests/test_setup_windows_real.ps1`](../../tests/test_setup_windows_real.ps1).
+[`tests/test_setup_windows_real.ps1`](../../../tests/test_setup_windows_real.ps1).
 These version checks do not establish authenticated sessions.
 
 ## Requirement reconciliation
 
 | Requirement | Result and evidence | Limits |
 | --- | --- | --- |
-| R1 | Bash and PowerShell support root selection, inspection, dry-run, rerun and teardown; tests cover existing files, modified managed files, and safe failure. The [guide](../../docs/setup.md) documents install, update, uninstall and troubleshooting. | Existing instruction files are left intact and require manual merge; an updated managed artifact requires teardown before reinstall. |
+| R1 | Bash and PowerShell support root selection, inspection, dry-run, rerun and teardown; tests cover existing files, modified managed files, and safe failure. The [guide](../../../docs/setup.md) documents install, update, uninstall and troubleshooting. | Existing instruction files are left intact and require manual merge; an updated managed artifact requires teardown before reinstall. |
 | R2 | The [adoption design](adoption.md), guide, instruction snippets and optional skill distinguish hooks, guidance and procedure. | Instructions and skills are advisory. Copilot skill discovery was observed; automatic invocation or compliance was not. |
 | R3 | WSL CLI start events and opaque IDs were observed against local fake providers; unsupported versions and Windows hooks are reported. | No authenticated vendor resume, real session status, IDE, desktop or cloud behavior is claimed. |
 | R4 | Unit and installed integration checks exercise missing roots, worker failures, exit code 2, interruption, timeout, warning/status and continued synthetic turns. | The monitor cannot report after the entire launcher is killed; arbitrary filesystem I/O cannot be guaranteed nonblocking. |

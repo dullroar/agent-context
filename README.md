@@ -113,5 +113,5 @@ that the vendor supports resume.
 The reference CLI has passed its offline acceptance suite on local storage and
 the selected Windows-profile WSL mount. Authenticated synthetic checks have
 also exercised the three WSL CLI start hooks, Claude and Codex VS Code WSL
-hooks, and Windows/WSL record visibility. See the [acceptance record](plans/wsl-test/results.md)
+hooks, and Windows/WSL record visibility. See the [acceptance record](plans/archive/wsl-test/results.md)
 for exact versions and remaining Copilot, desktop, VM and sync limitations.

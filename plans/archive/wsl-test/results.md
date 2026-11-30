@@ -23,7 +23,7 @@ not replace the pending environment acceptance work.
 
 Next actions for a continuing agent:
 
-1. Read [the execution protocol](../README.md), the [WSL spec](spec.md), and
+1. Read [the execution protocol](../../README.md), the [WSL spec](spec.md), and
    the pending [Copilot/desktop step](steps/04-copilot-desktop.md). A WSL
    Copilot CLI start hook and missing-root warning were observed, but the VS
    Code **Copilot** session target and the desktop GUI are not accepted yet.

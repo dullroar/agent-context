@@ -3,7 +3,7 @@
 ## Evidence and scope
 
 This design uses the dated observations and primary sources in
-[RESEARCH.md](../../RESEARCH.md), especially its Copilot and Claude/Codex
+[RESEARCH.md](../../../RESEARCH.md), especially its Copilot and Claude/Codex
 sections. A documented hook is not evidence that the installed version or a
 particular UI executes it. A `--version` probe only establishes that a command
 can start and identify itself; it does not establish authentication, policy,
@@ -125,7 +125,7 @@ installer behavior, not vendor hook support. Then run the full offline CLI suite
 The selected test base is `Join-Path $env:USERPROFILE 'ai-dist-mem'` on
 Windows, and `$(wslpath -u "$agent_context_win_profile")/ai-dist-mem` in WSL
 after obtaining the Windows profile as shown in the
-[plan protocol](../README.md#shared-windowswsl-test-location). On 2026-11-07
+[plan protocol](../../README.md#shared-windowswsl-test-location). On 2026-11-07
 in this WSL2 environment, an outside-sandbox unique child was written and read
 from WSL and read via Windows PowerShell, then the probe and child were removed.
 The sandbox mount is read-only and interop failed inside it. This establishes

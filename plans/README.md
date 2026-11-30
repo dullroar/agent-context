@@ -8,12 +8,12 @@ Proposal status is not a claim that implementation or integration has been teste
 | Plan | Purpose | Main dependency |
 | --- | --- | --- |
 | [cli](cli/spec.md) | Foundation CLI and native session launch | Research decisions before affected implementation |
-| [setup](setup/spec.md) | Scripts, hooks, instructions and human setup | Research findings and CLI contract |
-| [wsl-test](wsl-test/spec.md) | Exercise WSL, VS Code, Claude and Codex | CLI and setup ready |
 
-Completed plan: [research](archive/research/spec.md) — vendor and storage
-findings are maintained in [RESEARCH.md](../RESEARCH.md). Its recorded
-steps remain prerequisites for the active CLI and setup plans.
+Completed plans: [research](archive/research/spec.md) — vendor and storage
+findings are maintained in [RESEARCH.md](../RESEARCH.md); its recorded
+steps remain prerequisites for the active CLI plan.
+[setup](archive/setup/spec.md) covers scripts, hooks, instructions and human
+setup. [wsl-test](archive/wsl-test/spec.md) exercised WSL, VS Code, Claude and Codex.
 
 ## Shared Windows/WSL test location
 
