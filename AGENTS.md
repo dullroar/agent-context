@@ -22,6 +22,9 @@ agent runtime.
 - Add test cases for every schema, filename, validation, or search rule.
 - Record a durable non-obvious finding in `MEMORY.md`; put design decisions in
   `DESIGN.md` or a spec instead.
+- When the user says "PR it" or runs `/prit`, that is authorization to push the current branch,
+  open a PR, merge it and delete the merged branch (see `docs/prit.md`). It does not cover other
+  branches, force-push or a new remote.
 
 ## Change discipline
 
