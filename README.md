@@ -116,7 +116,7 @@ path-like values are rejected. A missing or ambiguous record does not launch
 anything. An unavailable record also prevents
 launch, but by itself produces a warning and zero exit, as with `show`.
 After handoff, the native program's exit status is preserved.
-See the [resume evidence](plans/cli/results.md#native-cli-resume) for tested
+See the [resume evidence](plans/archive/cli/results.md#native-cli-resume) for tested
 versions and environments.
 
 Run the offline tests from a checkout where PyYAML is installed:

@@ -76,7 +76,7 @@ any human interaction; clean up only test-owned registry artifacts. Coordinate
 with the WSL test plan for additional Windows/WSL and interface acceptance.
 Existing authorization for this planning step does not authorize paid model
 calls, changes to personal configuration, or workplace actions; follow the
-[plan protocol](../../README.md) and obtain the necessary authority before such
+[plan protocol](../../../README.md) and obtain the necessary authority before such
 operations. If an agent, account, supported resume mechanism or required
 permission is unavailable, record that check as blocked or untested and
 escalate the concrete decision; a fake-process test or a newly opened session is

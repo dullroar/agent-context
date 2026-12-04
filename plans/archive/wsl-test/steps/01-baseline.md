@@ -1,7 +1,7 @@
 ---
 id: 01-baseline
 status: done
-depends_on: [cli/04-integration, setup/04-validate]
+depends_on: [archive/cli/04-integration, setup/04-validate]
 touches:
   - plans/wsl-test/results.md
 lane: wsl

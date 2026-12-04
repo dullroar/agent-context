@@ -1,7 +1,7 @@
 ---
 id: 04-validate
 status: done
-depends_on: [setup/03-guides, cli/04-integration]
+depends_on: [setup/03-guides, archive/cli/04-integration]
 touches:
   - plans/setup/results.md
 lane: integration

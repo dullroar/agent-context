@@ -1,7 +1,7 @@
 ---
 id: 02-scripts
 status: done
-depends_on: [setup/01-adoption-design, cli/03-command-line]
+depends_on: [setup/01-adoption-design, archive/cli/03-command-line]
 touches:
   - scripts/**
   - tests/test_setup*

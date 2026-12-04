@@ -1,7 +1,7 @@
 ---
 id: 01-adoption-design
 status: done
-depends_on: [archive/research/02-agent-hooks, archive/research/03-shared-storage, archive/research/05-decisions, cli/01-contract-fixtures]
+depends_on: [archive/research/02-agent-hooks, archive/research/03-shared-storage, archive/research/05-decisions, archive/cli/01-contract-fixtures]
 touches:
   - plans/setup/adoption.md
 lane: design
