@@ -136,8 +136,8 @@ replacement where supported, otherwise it falls back to ordinary replacement,
 which may fail while a reader is open. Link and replacement semantics are not
 assumed on untested network filesystems. A crash can leave a hidden temporary file.
 
-The reference CLI implements `register`, `list`, `search`, `show` and
-`validate`. Search is case-insensitive substring matching over title, project
+The reference CLI implements `register`, `list`, `search`, `show`, `resume`
+and `validate`. Search is case-insensitive substring matching over title, project
 identity, vendor and registry ID. `show` accepts a full ID or unambiguous ID
 fragment; ambiguous or missing IDs fail. Listing and search report invalid
 records and exit nonzero rather than silently hiding corruption. A file that
@@ -148,6 +148,16 @@ or filesystem permissions caused it. Validation reports unavailable records
 without marking them valid, and show emits no record if it cannot establish
 uniqueness. Both warn but return zero if unavailability is the only issue; a
 zero exit therefore does not establish that a scan or lookup was complete.
+
+`resume` accepts the same ID lookup as `show`. It launches nothing if any
+entry is unavailable or the scan includes an invalid record. Unavailability
+alone is a warning with zero exit. After releasing the snapshot, it hands the
+opaque native ID to the fixed Claude, Codex, or Copilot CLI using a shell-free
+argument vector. It refuses option-like, path-like, or unrepresentable values.
+It does not execute the optional `resume` field or use path hints to set the
+working directory. The native CLI determines actual session availability and
+the registry passes through the child's exit status.
+
 Registry scans
 inspect non-hidden files in the root and report invalid filenames or content;
 directories and hidden files are ignored. Each command
