@@ -187,3 +187,74 @@ in-place writer; an in-place copy can observe incomplete content.
 Platform references: [Windows CreateFileW sharing modes](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew),
 [Windows replacement flags](https://learn.microsoft.com/windows-hardware/drivers/ddi/ntifs/ns-ntifs-_file_rename_information),
 and [Linux flock semantics](https://man7.org/linux/man-pages/man2/flock.2.html).
+
+## Native CLI resume
+
+Checked on 2026-12-04 under WSL2, kernel `6.6.87.2-microsoft-standard-WSL2`.
+The local CLI help and official documentation agree on these forms. Pass the
+full observed native ID. The account, local session availability, permissions,
+and appropriate working directory remain prerequisites of the native CLI.
+
+| CLI found in WSL | Version | Dispatch form | Real reopen |
+| --- | --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/cli-reference) | 2.1.333 | `claude --resume SESSION_ID` | Passed in WSL |
+| [Codex](https://developers.openai.com/codex/cli/reference/#codex-resume) | 0.169.0 | `codex resume SESSION_ID` | Passed in WSL |
+| [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/chronicle) | 1.0.107 | `copilot --resume=SESSION_ID` | Passed in WSL |
+
+Checked `claude --version`, `claude --help`, `codex --version`,
+`codex resume --help`, `copilot --version`, and `copilot --help`. Claude's
+flag can also receive a transcript file, so the dispatcher rejects paths
+before launch. The vendor CLI may also accept a session name or prefix. Do not
+use these as substitutes for full observed native IDs. The registry keeps the
+caller's working directory. It does not interpret registry path hints or
+manage how the native CLI resolves its workspace. Windows batch shims are not
+supported. Native Windows vendor and IDE reopen behavior is unverified.
+
+Offline verification:
+
+```bash
+PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m unittest discover -s tests -v
+
+# Resolve agent_context_wsl_profile as in plans/README.md. Use only a new child.
+work="$(mktemp -d "$agent_context_wsl_profile/ai-dist-mem/ac-resume-check.XXXXXXXX")"
+AGENT_CONTEXT_TEST_PARENT="$work" AGENT_CONTEXT_CROSS_TEST=1 \
+  PYTHONPATH=src PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 -m unittest discover -s tests -v
+rmdir -- "$work"
+```
+
+- Local WSL: 82 discovered, 67 passed, 15 platform or opt-in skips.
+- Windows-profile mount from WSL (9p): 82 discovered, 68 passed, 14 skips.
+  The exclusive Windows writer regression ran and passed.
+- Native Windows Python 3.14: 82 discovered, 38 passed, 44 skips. A disposable
+  checkout copy included `src`, `tests`, `scripts`, and pure-Python PyYAML.
+  The test runner set `AGENT_CONTEXT_TEST_PARENT` to a new directory inside
+  that copy, then invoked discovery with Windows Python. The five portable
+  resume cases passed, including mocked native executable selection. The two
+  POSIX handoff cases skipped.
+- Both WSL runs exercised all seven resume tests. A fake agent received the exact
+  arguments, input, and original working directory. A pseudo-terminal test
+  observed terminal descriptors and the native program's signal exit.
+  Successful dispatch left the record unchanged. A denied scan did not launch.
+
+### Authenticated synthetic sessions
+
+On 2026-12-04, each installed WSL CLI received one authorized synthetic prompt
+in its own scratch directory. Each assistant returned its distinct test marker.
+The native session ID came from the Claude JSON result, the Codex
+`thread.started` event, or the Copilot JSONL `result` event. The creation
+commands used the following forms with the respective synthetic prompt:
+
+```text
+claude --print --output-format json --strict-mcp-config --tools "" --session-id UUID PROMPT
+codex -a never exec --sandbox read-only --skip-git-repo-check --json PROMPT
+copilot --trust-folder --no-custom-instructions --no-auto-update --disable-builtin-mcps --output-format json --prompt PROMPT
+```
+
+For each ID, the test registered a pointer in a temporary registry and ran
+`agent-context resume REGISTRY_ID` in a fresh private tmux terminal from that
+session's creation directory. Each new terminal independently displayed the
+unique marker from the prior session and left the registry pointer unchanged.
+The Claude reopen required selecting Yes for the test-owned scratch directory;
+the attempt that declined trust did not count. No prompt was sent on reopen.
+The test did not open vendor transcript files or add their contents to the
+registry. These observations apply to the installed WSL CLI versions only.

@@ -1,6 +1,6 @@
 ---
 id: 05-session-launch
-status: pending
+status: done
 depends_on: [cli/05-snapshot-reads]
 touches:
   - src/**
@@ -11,7 +11,7 @@ touches:
 lane: cli
 gate: "manual: run offline dispatch checks and verify real-session outcomes for the target agents"
 requirements: [R3, R4, R5, R6]
-evidence: ""
+evidence: "2026-12-04: offline suites passed on local WSL, the WSL-mounted Windows profile, and native Windows Python. Authenticated Claude Code, Codex and Copilot sessions reopened the exact synthetic history in private WSL terminals. See ../results.md#native-cli-resume."
 ---
 
 # Launch a recorded session in its native agent
@@ -76,7 +76,7 @@ any human interaction; clean up only test-owned registry artifacts. Coordinate
 with the WSL test plan for additional Windows/WSL and interface acceptance.
 Existing authorization for this planning step does not authorize paid model
 calls, changes to personal configuration, or workplace actions; follow the
-[plan protocol](../../README.md) and obtain the necessary authority before such
+[plan protocol](../../../README.md) and obtain the necessary authority before such
 operations. If an agent, account, supported resume mechanism or required
 permission is unavailable, record that check as blocked or untested and
 escalate the concrete decision; a fake-process test or a newly opened session is
@@ -91,3 +91,10 @@ the implementation, full offline suite and real-session checks pass for the
 required targets; otherwise record the specific escalation and leave the step
 incomplete. Include exact commands, dates, environments and limitations in the
 step evidence and `plans/cli/results.md`.
+
+## Resume notes
+
+The dispatcher, regression tests, and operator documentation are in place.
+The live acceptance check observed the distinct history marker for each
+synthetic session. See [the resume evidence](../results.md#native-cli-resume)
+for the installed versions, exact procedure, offline results and scope.

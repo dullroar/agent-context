@@ -7,6 +7,7 @@ import ntpath
 import os
 from pathlib import Path
 import re
+import stat
 import tempfile
 import unicodedata
 import uuid
@@ -352,9 +353,11 @@ def records(root):
         raise RegistryError(f'registry root is not a directory: {root}')
     valid, errors = [], []
     for path in sorted(root.iterdir()):
-        if path.name.startswith('.') or not path.is_file():
+        if path.name.startswith('.'):
             continue
         try:
+            if not stat.S_ISREG(path.stat().st_mode):
+                continue
             data, body = read_record(path)
             valid.append((path, data, body))
         except RecordBusy as exc:

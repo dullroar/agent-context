@@ -5,13 +5,11 @@ Active and archived plans preserve the v0 session-pointer boundary. Their
 and verification. Each `goal.md` gives a restartable execution prompt.
 Proposal status is not a claim that implementation or integration has been tested.
 
-| Plan | Purpose | Main dependency |
-| --- | --- | --- |
-| [cli](cli/spec.md) | Foundation CLI and native session launch | Research decisions before affected implementation |
+No plans are active.
 
-Completed plans: [research](archive/research/spec.md) — vendor and storage
-findings are maintained in [RESEARCH.md](../RESEARCH.md); its recorded
-steps remain prerequisites for the active CLI plan.
+Completed plans: [CLI](archive/cli/spec.md) covers the foundation CLI and
+native session launch. [Research](archive/research/spec.md) covers vendor and
+storage findings, maintained in [RESEARCH.md](../RESEARCH.md).
 [setup](archive/setup/spec.md) covers scripts, hooks, instructions and human
 setup. [wsl-test](archive/wsl-test/spec.md) exercised WSL, VS Code, Claude and Codex.
 

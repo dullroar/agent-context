@@ -6,7 +6,7 @@ import datetime as dt
 from pathlib import Path
 import sys
 
-from . import core
+from . import core, resume
 
 
 def parser():
@@ -33,6 +33,8 @@ def parser():
     search.add_argument('query')
     show = sub.add_parser('show', help='show the record for a unique ID or fragment')
     show.add_argument('id')
+    launch = sub.add_parser('resume', help='open a recorded native session in its CLI')
+    launch.add_argument('id', help='full registry ID or unambiguous fragment')
     validate = sub.add_parser('validate', help='validate all records or one file')
     validate.add_argument('path', nargs='?', help='record file (default: all records in root)')
     return p
@@ -89,13 +91,19 @@ def run(args, root):
         _print_items(items)
     elif args.command == 'search':
         _print_items(core.search_records(items, args.query))
-    elif args.command == 'show':
+    elif args.command in {'show', 'resume'}:
+        resuming = args.command == 'resume'
         if busy:
-            print('warning: no record shown; cannot establish a unique ID while a record is unavailable', file=sys.stderr)
+            action = 'no session launched' if resuming else 'no record shown'
+            print(f'warning: {action}; cannot establish a unique ID while a record is unavailable', file=sys.stderr)
             return int(any(not isinstance(error, core.RecordBusy) for _, error in errors))
+        if resuming and errors:
+            raise core.RegistryError('no session launched; the registry scan contains invalid records')
         matches = [item for item in items if args.id.casefold() in item[1]['id'].casefold()]
         if not args.id or len(matches) != 1:
             raise core.RegistryError(f'ID fragment matched {len(matches)} records; specify a unique ID')
+        if resuming:
+            return resume.launch(matches[0][1]['native'])
         sys.stdout.write(core.serialize_record(matches[0][1], matches[0][2]).decode('utf-8'))
     return int(any(not isinstance(error, core.RecordBusy) for _, error in errors))
 

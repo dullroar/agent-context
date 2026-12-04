@@ -1,6 +1,6 @@
-# cli — restartable execution prompt
+# CLI — archived execution prompt
 
-Once the relevant work is authorized, use from the repository root:
+This plan is complete. The original execution prompt is preserved below.
 
 ```text
 /goal Execute plans/cli using plans/cli/spec.md and plans/cli/steps/.
@@ -9,7 +9,7 @@ decision. Report which outcome occurred and supporting evidence; do not report
 an escalation or unavailable test as completion.
 ```
 
-Read [the plan protocol](../README.md), [the spec](spec.md), repository
+Read [the plan protocol](../../README.md), [the spec](spec.md), repository
 instructions and the step metadata first. Honor cross-plan dependencies and
 file ownership; integrate independent lanes and run combined validation. Set
 `status: done` only with evidence; resume from recorded state. Preserve the

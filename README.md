@@ -98,6 +98,27 @@ An external exclusive lock, permissions, an interrupted in-place write or a
 network filesystem can still prevent or delay a read. A snapshot is not a way
 to bypass such restrictions.
 
+### Resume a session
+
+From the native agent's intended working directory, run
+`agent-context resume <registry-id>` with the ID from `search` or `list`. A
+unique ID fragment also works. Use a record with an observed native session ID
+and vendor `claude`, `codex`, or `copilot`. Install the matching CLI on
+`PATH`. Windows requires a native executable, not a batch shim.
+
+The registry releases its snapshot before handing the terminal to the native
+CLI. It does not read the transcript, use the record's optional `resume` field,
+or change directories. The vendor CLI handles authentication and opening its
+own session. The registry never requests a picker, the latest session, or a
+new session. Supply the full native ID in the record, not a saved display name
+or native ID prefix that a vendor might resolve differently. Option-like IDs and
+path-like values are rejected. A missing or ambiguous record does not launch
+anything. An unavailable record also prevents
+launch, but by itself produces a warning and zero exit, as with `show`.
+After handoff, the native program's exit status is preserved.
+See the [resume evidence](plans/archive/cli/results.md#native-cli-resume) for tested
+versions and environments.
+
 Run the offline tests from a checkout where PyYAML is installed:
 
 ```bash
