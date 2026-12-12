@@ -1,13 +1,13 @@
 ---
 id: 04-verify
-status: pending
+status: done
 depends_on: [03-guidance]
 touches:
   - "plans/test-ci-coverage/records/verification.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/verification.md && python3 scripts/plan_preflight.py --all && git diff --check"
 requirements: [R4]
-evidence: ""
+evidence: "Verified 94 test IDs and outcomes with the same 15 skips in all six paired offline runs. Representative malformed-record mutation detected. The exact implementation PR preflight passed and the archive update must also pass before merge."
 ---
 
 # Prove coverage and pipeline parity

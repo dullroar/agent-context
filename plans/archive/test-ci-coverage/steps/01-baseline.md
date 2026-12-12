@@ -1,13 +1,13 @@
 ---
 id: 01-baseline
-status: pending
+status: done
 depends_on: []
 touches:
   - "plans/test-ci-coverage/records/baseline.md"
 lane: none
 gate: "test -s plans/test-ci-coverage/records/baseline.md && python3 scripts/plan_preflight.py --all"
 requirements: [R1]
-evidence: ""
+evidence: "Verified preflight and the baseline record. Three offline runs collected 94 tests with 15 existing skips each. CLI reads each record once per command. The repeated fixture parse projects to about 16 ms, and installer setup cases have distinct boundaries."
 ---
 
 # Measure the complete current gate

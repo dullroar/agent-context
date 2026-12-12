@@ -1,6 +1,6 @@
 ---
 id: 02-reuse
-status: pending
+status: done
 depends_on: [01-baseline]
 touches:
   - "plans/test-ci-coverage/records/assertions.md"
@@ -15,7 +15,7 @@ touches:
 lane: none
 gate: "test -s plans/test-ci-coverage/records/assertions.md && test -s plans/test-ci-coverage/records/reuse.md && python3 scripts/plan_preflight.py --all"
 requirements: [R2]
-evidence: ""
+evidence: "Verified the no-change decision, retained assertion owners and exact preflight. The scratch delimiter mutation failed for the expected missing RegistryError. Offline suite collected 94 tests and retained 15 environment/opt-in skips."
 ---
 
 # Reuse metadata and consolidate equivalent assertions

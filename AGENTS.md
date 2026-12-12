@@ -31,3 +31,11 @@ agent runtime.
 Update the relevant specification and plan when their commitments change. Do
 not introduce generated indexes or a central lock file unless a design record
 explicitly justifies the tradeoff.
+
+<!-- BEGIN SHARED IMPLEMENTATION RULE -->
+## Implementation rule
+
+Before planning or changing code, confirm the need and trace the callers and data. Choose a solution in this order: existing repository code, standard library or platform features, installed dependencies, then a small complete implementation. Justify each new dependency, abstraction or option with a current requirement. Remove obsolete code when the contract permits it. Preserve security, accessibility, validation, error handling, correctness and effective tests.
+<!-- END SHARED IMPLEMENTATION RULE -->
+
+See [test and CI maintenance](docs/test-ci-coverage.md) for test ownership and verification.
