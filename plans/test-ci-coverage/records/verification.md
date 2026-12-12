@@ -27,3 +27,9 @@ The 0.16 s median difference is not evidence of a speedup: code and tests are id
 ## Remaining gate
 
 This step's local gate checks this record, all-plan preflight and `git diff --check`. Exact final-head hosted evidence and any applicable external-platform acceptance remain outstanding; the plan is not complete or ready to archive on this record alone.
+
+## Hosted implementation candidate
+
+The existing `preflight` job passed on attempt 1 for [PR #7](https://github.com/dullroar/agent-context/pull/7). GitHub reported base `00261ee30a5961a57372111a4b287185cc2c2a61` and implementation head `f2c20e1d78690e635515883b7fa574f20a1be512`. The synthetic merge candidate `88bab41371501925414eb3a74b9fc5699c94c142` had those parents and the same tree as the head. [Actions result](https://github.com/dullroar/agent-context/actions/runs/49013858554)
+
+The archive update requires its own exact-head hosted result before merge. The PR keeps this final run and merge record.
