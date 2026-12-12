@@ -1,10 +1,7 @@
 # Review decision record
 
-Status: **pending fresh read-only review**. No finding or approval is implied.
+The independent Terra reviewer inspected the fixed snapshot for base `00261ee30a5961a57372111a4b287185cc2c2a61` and head `b2aafb12f9a7252386c766324ab63e5301ba4cfe`. The inputs were the repository rules, goal, specification, step records, source diff and existing workflow. The read-only snapshot contained no publication credentials.
 
-- Base: `00261ee30a5961a57372111a4b287185cc2c2a61`.
-- Current committed head before this guidance draft: `48e31df` (resolve to the final exact revision when the snapshot is fixed). Scope includes the baseline, measured no-change decision, assertion ownership, maintenance guidance and review skill. The working-tree draft must also be included explicitly if reviewed before commit.
-- Review inputs: repository rules and design, active specification and plan, patch, baseline, assertion and reuse records, and local and hosted evidence. Reviewer gets read-only access and no publication credentials.
-- Prior decision: retain product code and tests; measured repeated sample parsing is approximately 16 ms per focused run versus 8–9 s full-suite wall time, with process-tree and opt-in limits documented in the baseline. No assertion was removed.
-- Review rounds, verified findings, repairs and decisions: pending. Record each material finding with invariant, location, reproducible evidence, consequence, smallest repair and verification. Carry decisions forward; reopen only on new evidence. Run affected checks after repairs and retain unresolved findings.
-- Skipped or outstanding: fresh review, exact final-candidate hosted checks, Windows/shared-mount and opt-in vendor/real-agent checks. Previous evidence is not proof for the final candidate. See the baseline for the 15 observed offline skips and their reasons.
+The reviewer found no material issue in the changed guidance, assertion ownership or measured no-change decision. The review confirmed that product, test and workflow sources stayed identical to the base. The 15 opt-in and environment skips remain visible. The measured repeated sample parse was approximately 16 ms against an 8–9 second full suite. The orchestrator accepted the decision to keep the existing parser and fixtures.
+
+The reviewer inspected the files and evidence without rerunning the tests. Windows/shared-mount and opt-in vendor behavior remain outside the offline evidence. The paired local runs, scratch mutation and exact hosted candidate result are recorded separately. One review round was sufficient and there were no repair decisions.

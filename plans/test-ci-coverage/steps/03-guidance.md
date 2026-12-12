@@ -1,6 +1,6 @@
 ---
 id: 03-guidance
-status: pending
+status: done
 depends_on: [02-reuse]
 touches:
   - "AGENTS.md"
@@ -12,7 +12,7 @@ touches:
 lane: none
 gate: "test -s plans/test-ci-coverage/records/review.md && cmp .agents/skills/review/SKILL.md .claude/skills/review/SKILL.md && python3 scripts/plan_preflight.py --all"
 requirements: [R3]
-evidence: ""
+evidence: "Verified identical reviewer skills, recorded a fresh fixed-snapshot Terra review with no material findings, and ran exact plan preflight. Windows and vendor opt-in limits remain visible."
 ---
 
 # Write maintenance rules and review the candidate
