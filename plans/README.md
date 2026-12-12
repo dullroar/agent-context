@@ -5,7 +5,7 @@ Active and archived plans preserve the v0 session-pointer boundary. Their
 and verification. Each `goal.md` gives a restartable execution prompt.
 Proposal status is not a claim that implementation or integration has been tested.
 
-No plans are active.
+Active proposal: [test and CI coverage](test-ci-coverage/plan.md).
 
 Completed plans: [CLI](archive/cli/spec.md) covers the foundation CLI and
 native session launch. [Research](archive/research/spec.md) covers vendor and
