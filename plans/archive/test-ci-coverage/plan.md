@@ -10,7 +10,7 @@ Reduce repeated parsing, fixture construction and equivalent assertions where th
 
 Default branch `main`. These entries come from the tracked tree. Confirm branch protection, exact checks, timings and the complete local inventory in step 01.
 
-- [.github/workflows/plan-preflight.yml](../../.github/workflows/plan-preflight.yml) runs on pull_request, push with jobs preflight. Entry points include `python3 scripts/plan_preflight.py --all`.
+- [.github/workflows/plan-preflight.yml](../../../.github/workflows/plan-preflight.yml) runs on pull_request, push with jobs preflight. Entry points include `python3 scripts/plan_preflight.py --all`.
 
 Profile repeated YAML front matter reads in CLI listing and resume and in the synthetic registry fixtures. Use `tests/test_core.py`, `tests/test_cli.py` and `tests/test_cli_resume.py` to identify duplicate parser assertions. Keep stable record IDs and pass a loaded record to each consumer in one command. Compare repeated installer setup across the mock tests.
 
