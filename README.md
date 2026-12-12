@@ -125,6 +125,8 @@ Run the offline tests from a checkout where PyYAML is installed:
 PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
+See [test and CI maintenance](docs/test-ci-coverage.md) for coverage, platform checks and review guidance.
+
 The registry stores pointers, not transcripts. Do not put secrets or prompt
 contents into records. Vendor IDs are opaque and recording one does not imply
 that the vendor supports resume.
@@ -136,3 +138,7 @@ the selected Windows-profile WSL mount. Authenticated synthetic checks have
 also exercised the three WSL CLI start hooks, Claude and Codex VS Code WSL
 hooks, and Windows/WSL record visibility. See the [acceptance record](plans/archive/wsl-test/results.md)
 for exact versions and remaining Copilot, desktop, VM and sync limitations.
+
+## Acknowledgement
+
+Some ideas here were taken from [Ponytail](https://github.com/DietrichGebert/ponytail) with great gratitude.
