@@ -2,9 +2,11 @@ schema_version = 1
 
 # Full: the offline test suite that the repository documents, plus the plan check
 # that hosted CI runs. Hosted CI does not run the suite (see plans/test-levels/records/audit.md).
+# The suite command drops stderr: the check merges both streams into one log, and one test
+# writes to stderr in the middle of a result line, which breaks the ID list.
 [levels.full]
 commands = [
-  "PYTHONPATH=src python3 -c \"import sys,unittest; r=unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(unittest.defaultTestLoader.discover('tests')); sys.exit(not r.wasSuccessful())\"",
+  "PYTHONPATH=src python3 -c \"import sys,unittest; r=unittest.TextTestRunner(stream=sys.stdout,verbosity=2).run(unittest.defaultTestLoader.discover('tests')); sys.exit(not r.wasSuccessful())\" 2>/dev/null",
   "python3 scripts/plan_preflight.py --all",
 ]
 timeout_minutes = 10
