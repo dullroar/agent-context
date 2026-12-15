@@ -1,6 +1,6 @@
 ---
 id: f01-audit
-status: pending
+status: done
 depends_on: []
 touches:
   - plans/test-levels/records/audit.md
@@ -11,7 +11,7 @@ requirements: [R1]
 gate: test -s plans/test-levels/records/audit.md && grep -Eq '^base-commit: [0-9a-f]{40}$' plans/test-levels/records/audit.md && grep -Eq '^run-3-seconds: [0-9.]+$' plans/test-levels/records/audit.md && grep -q '^ids-equal: yes$' plans/test-levels/records/audit.md && grep -q '^## Gap$' plans/test-levels/records/audit.md && grep -Eq '^gap-tests: [0-9]+$' plans/test-levels/records/audit.md && (test ! -f scripts/build_indexes.py || python3 scripts/build_indexes.py --check) && python3 scripts/plan_preflight.py plans/test-levels && (test ! -f scripts/check_context.py || python3 scripts/check_context.py) && git diff --check
 claimed_by: ""
 claimed_at: ""
-evidence: ""
+evidence: "2026-12-15: gate parts passed (record greps, plan_preflight 0 errors, git diff --check); build_indexes.py and check_context.py absent so skipped; audit 2 pass 94 IDs x3 equal; gap-tests 94"
 ---
 
 # Audit the base state, the test IDs and the hosted-CI gap
@@ -41,4 +41,8 @@ If you cannot finish, write "Resume notes" below. Keep the status `in_progress`.
 
 ## Resume notes
 
-(none)
+- Base revision: `3ee7f8cad3cf1bb6f3aadc811be20e53ccb6ac20`. No `scripts/build_indexes.py` or `scripts/check_context.py` exists, so neither ran.
+- Audit 1, documented command `PYTHONPATH=src python -m unittest discover -s tests -v`: exit 2, `report-split: yes` (a stderr line from one test splits a result line; 93 parsed, 94 in summary). Not a pass.
+- Audit 2, same discovery, report to stdout (`suite-command` in the record): exit 0, 94 IDs in three runs, one hash, `ids-equal: yes`.
+- Gap: `gap-tests: 94` (hosted CI runs only plan preflight).
+- Gate result: see evidence.
