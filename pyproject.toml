@@ -7,7 +7,7 @@ name = "agent-context"
 version = "0.1.0"
 description = "Local session pointer registry"
 requires-python = ">=3.10"
-dependencies = ["PyYAML>=6,<7"]
+dependencies = ["PyYAML>=6.0.5,<7"]
 
 [project.scripts]
 agent-context = "agent_context.cli:main"
