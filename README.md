@@ -6,10 +6,8 @@ It explores ideas and possible designs; I may or may not implement them.
 A local-first, filesystem-native registry for finding the *conversation or
 agent session that did the work*, across coding-agent vendors and machines.
 
-The proposed implementation has a narrow goal: create and search portable
-session pointer records without requiring a daemon, database, MCP server, or
-access to the original transcript. It is not a competing universal memory
-standard.
+The reference CLI creates and searches portable session pointers. It needs
+no daemon, database, MCP server or access to the original transcript.
 
 ## Problem
 
@@ -49,7 +47,8 @@ shared-root verification and the tested interface matrix.
 
 ## CLI
 
-Python 3.10 or newer and the common PyYAML package are required. From this
+Use Python 3.10 or newer. Pip installs the required version of PyYAML
+(`>=6.0.5,<7`) from [the package metadata](pyproject.toml). From this
 checkout, install the CLI with:
 
 ```bash
@@ -112,9 +111,10 @@ or change directories. The vendor CLI handles authentication and opening its
 own session. The registry never requests a picker, the latest session, or a
 new session. Supply the full native ID in the record, not a saved display name
 or native ID prefix that a vendor might resolve differently. Option-like IDs and
-path-like values are rejected. A missing or ambiguous record does not launch
-anything. An unavailable record also prevents
-launch, but by itself produces a warning and zero exit, as with `show`.
+path-like values are rejected. A missing or ambiguous match prevents launch.
+An invalid record anywhere in the scan also prevents launch and returns one.
+An unavailable record by itself prevents launch with a warning and zero exit,
+as with `show`.
 After handoff, the native program's exit status is preserved.
 See the [resume evidence](plans/archive/cli/results.md#native-cli-resume) for tested
 versions and environments.
